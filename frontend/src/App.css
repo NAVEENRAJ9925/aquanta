@@ -1,0 +1,307 @@
+/* Premium Water-themed animations and effects */
+@keyframes liquidFlow {
+  0% {
+    transform: translateX(-100%) rotate(0deg) scale(0.8);
+    opacity: 0;
+  }
+  50% {
+    transform: translateX(50%) rotate(180deg) scale(1.2);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateX(200%) rotate(360deg) scale(0.8);
+    opacity: 0;
+  }
+}
+
+@keyframes bubbleFloat {
+  0% {
+    transform: translateY(100vh) scale(0.5) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.7;
+  }
+  90% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-50vh) scale(1.2) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes ripplePulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@keyframes waveMorph {
+  0%, 100% {
+    clip-path: polygon(0% 40%, 10% 42%, 25% 48%, 35% 55%, 50% 58%, 65% 55%, 75% 48%, 90% 42%, 100% 40%, 100% 100%, 0% 100%);
+  }
+  25% {
+    clip-path: polygon(0% 55%, 10% 58%, 25% 52%, 35% 48%, 50% 45%, 65% 48%, 75% 52%, 90% 58%, 100% 55%, 100% 100%, 0% 100%);
+  }
+  50% {
+    clip-path: polygon(0% 45%, 10% 48%, 25% 55%, 35% 62%, 50% 65%, 65% 62%, 75% 55%, 90% 48%, 100% 45%, 100% 100%, 0% 100%);
+  }
+  75% {
+    clip-path: polygon(0% 60%, 10% 55%, 25% 48%, 35% 42%, 50% 38%, 65% 42%, 75% 48%, 90% 55%, 100% 60%, 100% 100%, 0% 100%);
+  }
+}
+
+@keyframes shimmerFlow {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes dropletDance {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-15px) rotate(90deg);
+  }
+  50% {
+    transform: translateY(-25px) rotate(180deg);
+  }
+  75% {
+    transform: translateY(-15px) rotate(270deg);
+  }
+}
+
+@keyframes liquidExpansion {
+  0% {
+    width: 0%;
+    height: 0%;
+    border-radius: 50%;
+  }
+  50% {
+    width: 100%;
+    height: 50%;
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  }
+  100% {
+    width: 120%;
+    height: 80%;
+    border-radius: 50% 20% 80% 30% / 20% 60% 40% 80%;
+  }
+}
+
+/* Advanced CSS classes for water effects */
+.liquid-flow {
+  animation: liquidFlow 8s ease-in-out infinite;
+}
+
+.bubble-animation {
+  animation: bubbleFloat 12s linear infinite;
+}
+
+.ripple-effect {
+  animation: ripplePulse 0.8s ease-out;
+}
+
+.wave-morph {
+  animation: waveMorph 8s ease-in-out infinite;
+}
+
+.shimmer-effect {
+  background: linear-gradient(90deg, transparent, rgba(103, 232, 249, 0.4), transparent);
+  background-size: 200% 100%;
+  animation: shimmerFlow 3s infinite;
+}
+
+.droplet-dance {
+  animation: dropletDance 4s ease-in-out infinite;
+}
+
+.liquid-expansion {
+  animation: liquidExpansion 6s ease-in-out infinite;
+}
+
+.water-gradient {
+  background: linear-gradient(135deg, 
+    #0B1426 0%, 
+    #1E3A8A 25%, 
+    #3B82F6 50%, 
+    #06B6D4 75%, 
+    #67E8F9 100%);
+}
+
+.ocean-gradient {
+  background: linear-gradient(45deg,
+    #0F172A 0%,
+    #1E293B 20%,
+    #334155 40%,
+    #0369A1 60%,
+    #0284C7 80%,
+    #06B6D4 100%);
+}
+
+.aqua-gradient {
+  background: linear-gradient(to right,
+    #06B6D4,
+    #67E8F9,
+    #A7F3D0,
+    #34D399);
+}
+
+/* Glassmorphism effects */
+.glass-morphism {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.glass-ultra {
+  background: rgba(6, 182, 212, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(103, 232, 249, 0.2);
+  box-shadow: 0 12px 40px rgba(6, 182, 212, 0.15);
+}
+
+.water-droplet-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.water-droplet-effect::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at center, rgba(103, 232, 249, 0.3) 0%, transparent 70%);
+  transform: scale(0);
+  transition: transform 0.6s ease-out;
+}
+
+.water-droplet-effect:hover::before {
+  transform: scale(1);
+}
+
+/* Professional scrollbar */
+.premium-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.premium-scrollbar::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.8);
+  border-radius: 10px;
+}
+
+.premium-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(45deg, #06B6D4, #3B82F6);
+  border-radius: 10px;
+  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
+}
+
+.premium-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(45deg, #0891B2, #2563EB);
+}
+
+/* Luxury transitions */
+.luxury-transition {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.premium-hover {
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.premium-hover:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 60px rgba(6, 182, 212, 0.4);
+}
+
+/* Floating elements */
+.floating-element {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+/* Water level indicator */
+.water-level-indicator {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(to top, #06B6D4 0%, #67E8F9 100%);
+}
+
+.water-level-indicator::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: shimmerFlow 2s infinite;
+}
+
+/* Advanced button styles */
+.premium-button {
+  background: linear-gradient(135deg, #06B6D4, #3B82F6);
+  position: relative;
+  overflow: hidden;
+}
+
+.premium-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s;
+}
+
+.premium-button:hover::before {
+  left: 100%;
+}
+
+/* Status indicators with water theme */
+.status-excellent {
+  background: linear-gradient(135deg, #10B981, #34D399);
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+}
+
+.status-good {
+  background: linear-gradient(135deg, #06B6D4, #67E8F9);
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.5);
+}
+
+.status-warning {
+  background: linear-gradient(135deg, #F59E0B, #FBBF24);
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
+}
+
+.status-critical {
+  background: linear-gradient(135deg, #EF4444, #F87171);
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
+}

@@ -1,0 +1,13 @@
+# Node
+node_modules/
+.env
+
+# Dataset files
+scripts/all_districts_groundwater.csv
+scripts/all_groundwater_last_levels.csv
+*.csv
+
+# Logs
+*.log
+venv/
+scripts/venv/
