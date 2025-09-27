@@ -1,0 +1,459 @@
+{
+  "kpiMetrics": {
+    "activeStations": 355,
+    "criticalAlerts": 19,
+    "averageWaterLevel": 9.07
+  },
+  "criticalStations": [
+    {
+      "stationName": "V.Ramanapuram PZ_1",
+      "district": "Ariyalur",
+      "avgLevel": 1.06,
+      "status": "critical",
+      "trend": 0.37,
+      "lastUpdate": "2025-09-22 00:00:00"
+    },
+    {
+      "stationName": "Ayyampalayam pz KARUR Karur Tamil Nadu",
+      "district": "Karur",
+      "avgLevel": 1.4766249999999999,
+      "status": "critical",
+      "trend": -0.23,
+      "lastUpdate": "2025-09-22 06:00:00"
+    },
+    {
+      "stationName": "Noyyil pz KARUR Karur Tamil Nadu",
+      "district": "Karur",
+      "avgLevel": 2.3398333333333334,
+      "status": "critical",
+      "trend": -0.01,
+      "lastUpdate": "2025-09-21 18:00:00"
+    },
+    {
+      "stationName": "Echampatti pz THOGAMALAI Karur Tamil Nadu",
+      "district": "Karur",
+      "avgLevel": 2.129875,
+      "status": "critical",
+      "trend": -0.08,
+      "lastUpdate": "2025-09-22 06:00:00"
+    },
+    {
+      "stationName": "Kokkarayanpettai D THIRUCHENGODU Namakkal Tamil Nadu",
+      "district": "Namakkal",
+      "avgLevel": 2.522125,
+      "status": "critical",
+      "trend": -0.67,
+      "lastUpdate": "2025-09-22 06:00:00"
+    },
+    {
+      "stationName": "Anaipalayam D RASIPURAM Namakkal Tamil Nadu",
+      "district": "Namakkal",
+      "avgLevel": 2.21425,
+      "status": "critical",
+      "trend": -0.03,
+      "lastUpdate": "2025-09-22 06:00:00"
+    },
+    {
+      "stationName": "Kalviramapalayam_1",
+      "district": "Coimbatore",
+      "avgLevel": 1.0,
+      "status": "critical",
+      "trend": 0.0,
+      "lastUpdate": "2025-09-22 00:00:00"
+    },
+    {
+      "stationName": "Kasipalayam Pz_1",
+      "district": "Erode",
+      "avgLevel": 2.6265714285714283,
+      "status": "critical",
+      "trend": -0.05,
+      "lastUpdate": "2025-09-22 00:00:00"
+    },
+    {
+      "stationName": "Veppur1_1",
+      "district": "Perambalur",
+      "avgLevel": 0.41571428571428576,
+      "status": "critical",
+      "trend": -0.1,
+      "lastUpdate": "2025-09-22 00:00:00"
+    },
+    {
+      "stationName": "Annavasal_3",
+      "district": "Pudukkottai",
+      "avgLevel": 0.8971428571428571,
+      "status": "critical",
+      "trend": -0.07,
+      "lastUpdate": "2025-09-22 00:00:00"
+    },
+    {
+      "stationName": "Theni1_1",
+      "district": "Theni",
+      "avgLevel": 2.8665714285714285,
+      "status": "critical",
+      "trend": -0.13,
+      "lastUpdate": "2025-09-22 00:00:00"
+    },
+    {
+      "stationName": "Kumaralingam1_1",
+      "district": "Tiruppur",
+      "avgLevel": 2.2301428571428574,
+      "status": "critical",
+      "trend": -0.03,
+      "lastUpdate": "2025-09-22 00:00:00"
+    },
+    {
+      "stationName": "R S MANGALAM",
+      "district": "Ramanathapuram",
+      "avgLevel": 0.19625,
+      "status": "critical",
+      "trend": -0.01,
+      "lastUpdate": "2025-09-22 12:00:00"
+    },
+    {
+      "stationName": "ADICHAPURAM",
+      "district": "Tiruvarur",
+      "avgLevel": 1.948888888888889,
+      "status": "critical",
+      "trend": 0.12,
+      "lastUpdate": "2025-09-22 12:00:00"
+    },
+    {
+      "stationName": "ADIRAMAPATTINAM",
+      "district": "Thanjavur",
+      "avgLevel": 1.2922222222222224,
+      "status": "critical",
+      "trend": -0.02,
+      "lastUpdate": "2025-09-22 12:00:00"
+    },
+    {
+      "stationName": "In panchayath union primary school",
+      "district": "Vellore",
+      "avgLevel": 1.2912857142857141,
+      "status": "critical",
+      "trend": 0.12,
+      "lastUpdate": "2025-09-22 00:00:00"
+    },
+    {
+      "stationName": "Govt girls higher secondary school (Near Govt.Hospital)",
+      "district": "Chengalpattu",
+      "avgLevel": 1.0,
+      "status": "critical",
+      "trend": 0.0,
+      "lastUpdate": "2025-09-22 00:00:00"
+    },
+    {
+      "stationName": "Palleri lake opposite near government land",
+      "district": "Ranipet",
+      "avgLevel": 1.021857142857143,
+      "status": "critical",
+      "trend": 0.05,
+      "lastUpdate": "2025-09-22 00:00:00"
+    },
+    {
+      "stationName": "Sankarapuram_2",
+      "district": "Viluppuram",
+      "avgLevel": 1.3471428571428572,
+      "status": "critical",
+      "trend": 0.01,
+      "lastUpdate": "2025-09-22 00:00:00"
+    }
+  ],
+  "districtSummary": [
+    {
+      "district": "Ariyalur",
+      "avgLevel": 7.716285714285713,
+      "numStations": 2,
+      "criticalStations": 7,
+      "status": "good",
+      "color": "#22c55e",
+      "trend": 13.734
+    },
+    {
+      "district": "Chengalpattu",
+      "avgLevel": 5.649035714285715,
+      "numStations": 8,
+      "criticalStations": 9,
+      "status": "warning",
+      "color": "#f97316",
+      "trend": -3.1189999999999998
+    },
+    {
+      "district": "Chennai",
+      "avgLevel": 3.16575,
+      "numStations": 2,
+      "criticalStations": 0,
+      "status": "warning",
+      "color": "#f97316",
+      "trend": -0.058000000000000274
+    },
+    {
+      "district": "Coimbatore",
+      "avgLevel": 9.393785714285714,
+      "numStations": 2,
+      "criticalStations": 7,
+      "status": "good",
+      "color": "#22c55e",
+      "trend": 16.759
+    },
+    {
+      "district": "Cuddalore",
+      "avgLevel": 40.26444444444444,
+      "numStations": 1,
+      "criticalStations": 0,
+      "status": "good",
+      "color": "#22c55e",
+      "trend": -0.740000000000002
+    },
+    {
+      "district": "Dharmapuri",
+      "avgLevel": 24.59142857142857,
+      "numStations": 1,
+      "criticalStations": 0,
+      "status": "good",
+      "color": "#22c55e",
+      "trend": -0.010000000000001563
+    },
+    {
+      "district": "Erode",
+      "avgLevel": 8.064785714285714,
+      "numStations": 2,
+      "criticalStations": 7,
+      "status": "good",
+      "color": "#22c55e",
+      "trend": 10.805
+    },
+    {
+      "district": "Karur",
+      "avgLevel": 1.949590909090909,
+      "numStations": 3,
+      "criticalStations": 22,
+      "status": "critical",
+      "color": "#ef4444",
+      "trend": -0.7820000000000003
+    },
+    {
+      "district": "Krishnagiri",
+      "avgLevel": 7.279307692307692,
+      "numStations": 2,
+      "criticalStations": 0,
+      "status": "good",
+      "color": "#22c55e",
+      "trend": -3.366999999999999
+    },
+    {
+      "district": "Madurai",
+      "avgLevel": 6.141875,
+      "numStations": 1,
+      "criticalStations": 0,
+      "status": "good",
+      "color": "#22c55e",
+      "trend": 0.01499999999999968
+    },
+    {
+      "district": "Nagapattinam",
+      "avgLevel": 10.84,
+      "numStations": 2,
+      "criticalStations": 0,
+      "status": "good",
+      "color": "#22c55e",
+      "trend": -5.280000000000001
+    },
+    {
+      "district": "Namakkal",
+      "avgLevel": 3.1265652173913043,
+      "numStations": 3,
+      "criticalStations": 14,
+      "status": "warning",
+      "color": "#f97316",
+      "trend": 1.8080000000000003
+    },
+    {
+      "district": "Nilgiris",
+      "avgLevel": 32.95642857142857,
+      "numStations": 2,
+      "criticalStations": 0,
+      "status": "good",
+      "color": "#22c55e",
+      "trend": 5.140000000000001
+    },
+    {
+      "district": "Perambalur",
+      "avgLevel": 0.41571428571428576,
+      "numStations": 1,
+      "criticalStations": 7,
+      "status": "critical",
+      "color": "#ef4444",
+      "trend": -0.10000000000000003
+    },
+    {
+      "district": "Pudukkottai",
+      "avgLevel": 17.259999999999998,
+      "numStations": 2,
+      "criticalStations": 7,
+      "status": "good",
+      "color": "#22c55e",
+      "trend": -32.74
+    },
+    {
+      "district": "Ramanathapuram",
+      "avgLevel": 0.19625,
+      "numStations": 1,
+      "criticalStations": 8,
+      "status": "critical",
+      "color": "#ef4444",
+      "trend": -0.010000000000000009
+    },
+    {
+      "district": "Ranipet",
+      "avgLevel": 3.633785714285714,
+      "numStations": 4,
+      "criticalStations": 10,
+      "status": "warning",
+      "color": "#f97316",
+      "trend": 3.886
+    },
+    {
+      "district": "Salem",
+      "avgLevel": 4.3812,
+      "numStations": 2,
+      "criticalStations": 0,
+      "status": "warning",
+      "color": "#f97316",
+      "trend": 4.179
+    },
+    {
+      "district": "Sivaganga",
+      "avgLevel": 27.776500000000002,
+      "numStations": 1,
+      "criticalStations": 0,
+      "status": "good",
+      "color": "#22c55e",
+      "trend": -0.21799999999999997
+    },
+    {
+      "district": "Tenkasi",
+      "avgLevel": 4.798,
+      "numStations": 1,
+      "criticalStations": 0,
+      "status": "warning",
+      "color": "#f97316",
+      "trend": -0.016000000000000014
+    },
+    {
+      "district": "Thanjavur",
+      "avgLevel": 7.175882352941176,
+      "numStations": 2,
+      "criticalStations": 9,
+      "status": "good",
+      "color": "#22c55e",
+      "trend": -12.82
+    },
+    {
+      "district": "Theni",
+      "avgLevel": 7.812571428571429,
+      "numStations": 2,
+      "criticalStations": 7,
+      "status": "good",
+      "color": "#22c55e",
+      "trend": -10.149999999999999
+    },
+    {
+      "district": "Thoothukudi",
+      "avgLevel": 5.618888888888889,
+      "numStations": 1,
+      "criticalStations": 0,
+      "status": "warning",
+      "color": "#f97316",
+      "trend": 0.019999999999999574
+    },
+    {
+      "district": "Tiruchirappalli",
+      "avgLevel": 10.3082,
+      "numStations": 2,
+      "criticalStations": 1,
+      "status": "good",
+      "color": "#22c55e",
+      "trend": -9.126000000000001
+    },
+    {
+      "district": "Tirunelveli",
+      "avgLevel": 12.942785714285714,
+      "numStations": 2,
+      "criticalStations": 0,
+      "status": "good",
+      "color": "#22c55e",
+      "trend": 9.048
+    },
+    {
+      "district": "Tiruppur",
+      "avgLevel": 4.162642857142857,
+      "numStations": 2,
+      "criticalStations": 7,
+      "status": "warning",
+      "color": "#f97316",
+      "trend": 3.823
+    },
+    {
+      "district": "Tiruvallur",
+      "avgLevel": 9.386285714285716,
+      "numStations": 2,
+      "criticalStations": 0,
+      "status": "good",
+      "color": "#22c55e",
+      "trend": -3.938999999999999
+    },
+    {
+      "district": "Tiruvarur",
+      "avgLevel": 10.94,
+      "numStations": 2,
+      "criticalStations": 9,
+      "status": "good",
+      "color": "#22c55e",
+      "trend": -20.46
+    },
+    {
+      "district": "Vellore",
+      "avgLevel": 12.321714285714288,
+      "numStations": 4,
+      "criticalStations": 7,
+      "status": "good",
+      "color": "#22c55e",
+      "trend": 30.581
+    },
+    {
+      "district": "Viluppuram",
+      "avgLevel": 1.3471428571428572,
+      "numStations": 1,
+      "criticalStations": 7,
+      "status": "critical",
+      "color": "#ef4444",
+      "trend": 0.010000000000000009
+    },
+    {
+      "district": "Virudhunagar",
+      "avgLevel": 9.93942857142857,
+      "numStations": 1,
+      "criticalStations": 0,
+      "status": "good",
+      "color": "#22c55e",
+      "trend": -0.0030000000000001137
+    }
+  ],
+  "dailyAverageLevels": [
+    {
+      "date": "2025-09-20",
+      "avgLevel": 9.200023622047244,
+      "prediction": 9.384024094488188
+    },
+    {
+      "date": "2025-09-21",
+      "avgLevel": 9.004931451612903,
+      "prediction": 9.185030080645161
+    },
+    {
+      "date": "2025-09-22",
+      "avgLevel": 9.043604938271605,
+      "prediction": 9.224477037037037
+    }
+  ]
+}
