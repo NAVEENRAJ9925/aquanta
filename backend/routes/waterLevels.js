@@ -1,3 +1,4 @@
+// routes/waterLevels.js
 import express from 'express';
 import WaterLevel from '../models/WaterLevel.js';
 
@@ -11,7 +12,7 @@ router.get('/latest', async (req, res) => {
       return res.status(400).json({ success: false, message: 'stationCode query parameter is required' });
     }
 
-    // Get last available water level
+    // Get last available water level for the station
     const latest = await WaterLevel.find({ stationCode })
       .sort({ dataTime: -1 }) // descending order
       .limit(1)
@@ -30,6 +31,7 @@ router.get('/latest', async (req, res) => {
         dataTime: latest[0].dataTime
       }
     });
+
   } catch (err) {
     console.error(err);
     res.status(500).json({ success: false, message: err.message });

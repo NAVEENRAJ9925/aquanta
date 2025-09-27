@@ -1,69 +1,133 @@
-import React, { useState, useEffect } from 'react';
-import axios from 'axios';
-import { motion } from 'framer-motion';
-import { MapContainer, TileLayer, CircleMarker, Popup } from 'react-leaflet';
-import { Search } from 'lucide-react';
-import 'leaflet/dist/leaflet.css';
-import L from 'leaflet';
+import React, { useState, useEffect } from "react";
+import axios from "axios";
+import { motion } from "framer-motion";
+import {
+  MapContainer,
+  TileLayer,
+  CircleMarker,
+  Popup,
+  GeoJSON,
+  useMap,
+} from "react-leaflet";
+import { Search } from "lucide-react";
+import "leaflet/dist/leaflet.css";
+import L from "leaflet";
+import MarkerClusterGroup from "react-leaflet-cluster";
 
-// Fix for default markers in react-leaflet
+// Fix default Leaflet icons
 delete L.Icon.Default.prototype._getIconUrl;
 L.Icon.Default.mergeOptions({
-  iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
-  iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon.png',
-  shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
+  iconRetinaUrl:
+    "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png",
+  iconUrl:
+    "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon.png",
+  shadowUrl:
+    "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png",
 });
+
+// Component to add permanent labels on GeoJSON features
+const LabelsLayer = ({ data, labelProp }) => {
+  const map = useMap();
+
+  useEffect(() => {
+    if (!data) return;
+
+    const labels = L.geoJSON(data, {
+      onEachFeature: (feature, layer) => {
+        if (feature.properties && feature.properties[labelProp]) {
+          const center = layer.getBounds().getCenter();
+          const label = L.marker(center, {
+            icon: L.divIcon({
+              className: "map-label",
+              html: feature.properties[labelProp],
+            }),
+            interactive: false,
+          });
+          label.addTo(map);
+        }
+      },
+    });
+
+    return () => {
+      map.removeLayer(labels);
+    };
+  }, [data, map, labelProp]);
+
+  return null;
+};
 
 const MapView = () => {
   const [stations, setStations] = useState([]);
-  const [searchTerm, setSearchTerm] = useState('');
-  const [selectedState, setSelectedState] = useState('all');
+  const [districts, setDistricts] = useState(null);
+  const [states, setStates] = useState(null);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedState, setSelectedState] = useState("all");
 
-  // Fetch stations with latest water levels
+  // Fetch stations
   useEffect(() => {
     const fetchStations = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/api/stations');
+        const res = await axios.get("http://localhost:5000/api/stations");
         setStations(res.data.data || []);
       } catch (err) {
-        console.error('Failed to fetch stations:', err.message);
+        console.error("Failed to fetch stations:", err.message);
       }
     };
-
     fetchStations();
   }, []);
 
+  // Fetch GeoJSON files
+  useEffect(() => {
+    fetch("/districts.geojson")
+      .then((res) => res.json())
+      .then((data) => setDistricts(data));
+
+    fetch("/states.geojson")
+      .then((res) => res.json())
+      .then((data) => setStates(data));
+  }, []);
+
+  // Marker colors
   const getMarkerColor = (status) => {
     switch (status) {
-      case 'excellent': return '#10B981';
-      case 'good': return '#06B6D4';
-      case 'warning': return '#F59E0B';
-      case 'critical': return '#EF4444';
-      default: return '#6B7280';
+      case "excellent":
+        return "#10B981";
+      case "good":
+        return "#06B6D4";
+      case "warning":
+        return "#F59E0B";
+      case "critical":
+        return "#EF4444";
+      default:
+        return "#6B7280";
     }
   };
 
-  const getStatusIcon = (status) => {
-    switch (status) {
-      case 'excellent': return '💧';
-      case 'good': return '✅';
-      case 'warning': return '⚠️';
-      case 'critical': return '🚨';
-      default: return '📍';
-    }
-  };
-
-  // Filter stations based on search and state
-  const filteredStations = stations.filter(station => {
-    const stateValue = station.state || '';
-    const nameValue = station.stationName || '';
-    const matchesState = selectedState === 'all' || stateValue.toLowerCase().includes(selectedState.toLowerCase());
-    const matchesSearch = nameValue.toLowerCase().includes(searchTerm.toLowerCase()) || 
-                          stateValue.toLowerCase().includes(searchTerm.toLowerCase());
+  // Filters
+  const filteredStations = stations.filter((station) => {
+    const stateValue = station.state || "";
+    const nameValue = station.stationName || "";
+    const matchesState =
+      selectedState === "all" ||
+      stateValue.toLowerCase().includes(selectedState.toLowerCase());
+    const matchesSearch =
+      nameValue.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      stateValue.toLowerCase().includes(searchTerm.toLowerCase());
     return matchesState && matchesSearch;
   });
 
-  const center = [20.5937, 78.9629]; // India center
+  const validStations = filteredStations.filter(
+    (s) => s.latitude && s.longitude
+  );
+
+  // Center of India
+  const center = validStations.length
+    ? [validStations[0].latitude, validStations[0].longitude]
+    : [22.9734, 78.6569];
+
+  // Styles for borders
+  const stateStyle = { color: "#000", weight: 1.5, fillOpacity: 0 };
+  const districtStyle = { color: "#3388ff", weight: 1, fillOpacity: 0.05 };
 
   return (
     <motion.div className="pt-32 pb-16 px-4 h-screen">
@@ -86,8 +150,12 @@ const MapView = () => {
             className="bg-gray-800 text-white px-4 py-2 rounded-lg outline-none"
           >
             <option value="all">All States</option>
-            {Array.from(new Set(stations.map(s => s.state))).map(state => (
-              <option key={state} value={state}>{state}</option>
+            {Array.from(
+              new Set(stations.map((s) => s.state).filter(Boolean))
+            ).map((state) => (
+              <option key={state} value={state}>
+                {state}
+              </option>
             ))}
           </select>
         </div>
@@ -95,38 +163,47 @@ const MapView = () => {
         {/* Map */}
         <MapContainer center={center} zoom={5} className="w-full h-[75vh]">
           <TileLayer
-            url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
-            attribution='&copy; <a href="https://www.esri.com/">Esri</a>'
+            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+            attribution='&copy; OpenStreetMap contributors'
           />
 
-          {filteredStations.map(station => (
-            <CircleMarker
-              key={station.stationCode}
-              center={[station.latitude, station.longitude]}
-              radius={8 + (station.waterLevel / 3)}
-              fillColor={getMarkerColor(station.status)}
-              color="#ffffff"
-              weight={2}
-              fillOpacity={0.8}
-            >
-              <Popup>
-                <div className="p-2 min-w-48">
-                  <div className="flex items-center space-x-2 mb-2">
-                    <span>{getStatusIcon(station.status)}</span>
-                    <h3 className="font-bold">{station.stationName}</h3>
+          {/* State Borders + Labels */}
+          {states && <GeoJSON data={states} style={stateStyle} />}
+          {states && <LabelsLayer data={states} labelProp="ST_NM" />}
+
+          {/* District Borders + Labels */}
+          {districts && <GeoJSON data={districts} style={districtStyle} />}
+          {districts && <LabelsLayer data={districts} labelProp="DISTRICT" />}
+
+          {/* Clustered Markers */}
+          <MarkerClusterGroup>
+            {validStations.map((station) => (
+              <CircleMarker
+                key={station.stationCode}
+                center={[station.latitude, station.longitude]}
+                radius={6}
+                fillColor={getMarkerColor(station.status)}
+                color="#ffffff"
+                weight={1}
+                fillOpacity={0.9}
+              >
+                <Popup>
+                  <div className="p-2 min-w-48">
+                    <h3 className="font-bold">
+                      {station.stationName || "Unknown Station"}
+                    </h3>
+                    <p>
+                      <strong>State:</strong> {station.state || "N/A"}
+                    </p>
+                    <p>
+                      <strong>Water Level:</strong>{" "}
+                      {station.waterLevel ?? "N/A"} {station.unit ?? ""}
+                    </p>
                   </div>
-                  <div>
-                    <p><strong>State:</strong> {station.state}</p>
-                    <p><strong>Water Level:</strong> {station.waterLevel} {station.unit}</p>
-                    {station.dataTime && (
-                      <p><strong>Last Measured:</strong> {new Date(station.dataTime).toLocaleString()}</p>
-                    )}
-                    <p><strong>Status:</strong> {station.status}</p>
-                  </div>
-                </div>
-              </Popup>
-            </CircleMarker>
-          ))}
+                </Popup>
+              </CircleMarker>
+            ))}
+          </MarkerClusterGroup>
         </MapContainer>
       </div>
     </motion.div>

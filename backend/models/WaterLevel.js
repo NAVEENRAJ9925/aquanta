@@ -1,4 +1,3 @@
-// models/WaterLevel.js
 import mongoose from 'mongoose';
 
 const waterLevelSchema = new mongoose.Schema({
@@ -11,7 +10,7 @@ const waterLevelSchema = new mongoose.Schema({
 // Index for faster queries
 waterLevelSchema.index({ stationCode: 1, dataTime: -1 });
 
-// 👇 force mongoose to use *exactly* "waterLevels"
-const WaterLevel = mongoose.model('WaterLevel', waterLevelSchema, 'waterLevels');
+// 👇 force mongoose to use "tnWaterLevels"
+const WaterLevel = mongoose.model('WaterLevel', waterLevelSchema, 'tnWaterLevels');
 
 export default WaterLevel;
