@@ -11,3 +11,4 @@ scripts/all_groundwater_last_levels.csv
 *.log
 venv/
 scripts/venv/
+scripts
